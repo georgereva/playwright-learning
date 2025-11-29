@@ -41,58 +41,70 @@ test.describe('2. Функції (Основи JavaScript)', () => {
 // =================================================================
 
 test.describe('3. Об’єкти (Основи)', () => {
-
   // 3.1 Об’єкти (Object Literal)
   // Завдання: Створити простий об'єкт, отримати та змінити його властивість.
   test('3.1: Створення та зміна об’єкта', async () => {
     // Створити об'єкт
 
+    let person = {
+      name: 'Ivan',
+      age: 27,
+    };
     // Змінити значення (властивість)
+    person.name = 'Alex';
 
     // Перевірка:
-    await expect().toBe();
-    await expect().toBe();
+    await expect(person.name).toBe('Alex');
+    await expect(person).toEqual({ name: 'Alex', age: 27 });
   });
 
   // 3.2 Копіювання об’єктів та посилання
   // Завдання: Створити об'єкт з вкладеним об'єктом, зробити поверхневу копію і показати, як зміна вкладеного об'єкта впливає на оригінал.
   test('3.2: Демонстрація поверхневого копіювання (Shallow Copy)', async () => {
     // Оригінальний об'єкт
-
+    let user = {
+      name: 'Ivan',
+      nickname: 'killer',
+      data: {
+        age: 27,
+        year: 1998,
+      },
+    };
     // Поверхнева копія
+    let new_user = Object.assign({}, user);
 
     // Змінюємо вкладену властивість
-
+    new_user.data.age = 30;
     // При поверхневому копіюванні вкладений об'єкт (data) копіюється за посиланням.
     // Перевірка: оригінал також змінився
-    await expect().toBe();
+    await expect(user.data.age).toBe(30);
   });
 
   // 3.3 Збирання сміття (Garbage Collection)
   // Завдання: (Концептуальне) Продемонструвати функцію, де об'єкт стає недосяжним, що призводить до його потенційного видалення збірником сміття.
   test('3.3: Концепція недосяжності об’єкта для GC', async () => {
     // Створити об'єкт
-
+    let obj = { name: 'Mikos' };
     // Об'єкт існує, на нього є посилання.
-
+    await expect(obj).not.toBe(null);
     // Коли ми обнуляємо посилання, об'єкт стає недосяжним.
-
+    obj = null;
     // Хоча Playwright не може протестувати сам процес GC,
     // цей крок ілюструє момент, коли об'єкт втрачає посилання.
-    await expect().toBe(null);
+    await expect(obj).toBe(null);
   });
 
   // 3.4 Методи об’єкта, "this"
   // Завдання: Створити об'єкт з методом, який використовує 'this' для доступу до власної властивості.
   test('3.4: Використання методів та this', async () => {
     const robot = {
-      name: "Bender",
-      greet: function() {
-        return Привіт, я ${/* Рішення */}.;
-      }
+      name: 'Bender',
+      greet: function () {
+        return `Привіт, я ${this.name}.`;
+      },
     };
 
-    await expect(robot.greet()).toBe("Привіт, я Bender.");
+    await expect(robot.greet()).toBe('Привіт, я Bender.');
   });
 
   // 3.5 Конструктори, оператор "new"
@@ -105,11 +117,12 @@ test.describe('3. Об’єкти (Основи)', () => {
     }
 
     // Створення нового об'єкта
-    const phone = /* Рішення */;
+    const phone = new Device('Mobile', 'Active');
 
     // Приклад рішення та перевірка:
-    await expect(phone.type).toBe("Mobile");
-    await expect(phone.status).toBe("Active");
+    await expect(phone.type).toBe('Mobile');
+    await expect(phone.status).toBe('Active');
     // Перевірка, що об'єкт є екземпляром конструктора
-    await expect(/* Рішення */).toBe(true);
+    await expect(phone.constructor === Device).toBe(true);
   });
+});
